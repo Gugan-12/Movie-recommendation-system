@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mood-Based Entertainment Picker</title>
+  <link rel="stylesheet" href="style.css" />
+  
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/11.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.7.1/firebase-database-compat.js"></script>
+
+  <!-- Only final.js, remove home.js -->
+  </head>
+
+<body>
+  <nav class="navbar">
+    <div class="nav-left">
+      <h2 class="logo"><a href="index.html">🎞 MoviePick</a></h2>
+    </div>
+    <div class="nav-right">
+      <a href="search.html">🎬 Movie Search&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a>
+      <a href="watchlist.html">⌚ Watch List&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a>
+      <a href="profile.html" id="profile-link" style="display: none;">👤 Profile&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a>
+      <a href="about.html">ℹ About&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a>
+      <a href="login.html" id="login-link">Login&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a>
+      <a href="#" id="logout-link" style="display: none;">Logout&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Mood-Based Entertainment Picker 🎬</h1>
+    <h3>How are you feeling today?</h3>
+
+    <div class="mood-buttons">
+      <button onclick="getEntertainment('happy')">😊 Happy</button>
+      <button onclick="getEntertainment('sad')">😢 Sad</button>
+      <button onclick="getEntertainment('romantic')">💕 Romantic</button>
+      <button onclick="getEntertainment('thriller')">😱 Thriller</button>
+      <button onclick="getEntertainment('adventure')">🧭 Adventure</button>
+      <button onclick="getEntertainment('funny')">🤣 Funny</button>
+      <button onclick="getEntertainment('angry')">😡 Angry</button>
+      <button onclick="getEntertainment('fantasy')">🦄 Fantasy</button>
+      <button onclick="getEntertainment('Science')">🧑‍🚀 Sci-fic</button>
+    </div>
+
+    <h2>Recommended Movies</h2>
+    <div id="results"></div>
+  </div>
+  <script src="updated_app.js"></script>
+</body>
+</html>

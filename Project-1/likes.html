@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Liked & Unliked Movies</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  background-color: #243b55;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.container {
+  padding: 20px;
+}
+
+h1, h2, h3 {
+  color: #333;
+}
+
+.mood-buttons button {
+  margin: 5px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  background-color: #ffb84d;
+  color: #fff;
+  transition: background-color 0.3s;
+}
+
+.mood-buttons button:hover {
+  background-color: #e69500;
+}
+
+#results {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.card {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  margin: 15px;
+  padding: 15px;
+  width: 220px;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+.card img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.card h4 {
+  margin: 10px 0 5px;
+  color: #222;
+}
+
+.card p {
+  color: #555;
+  font-size: 14px;
+}
+
+.card .button-group {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.card button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.card button:nth-child(1) {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.card button:nth-child(1):hover {
+  background-color: #3e8e41;
+}
+
+.card button:nth-child(2) {
+  background-color: #2196F3;
+  color: white;
+}
+
+.card button:nth-child(2):hover {
+  background-color: #0b7dda;
+}
+
+.card button:nth-child(3) {
+  background-color: #f44336;
+  color: white;
+}
+
+.card button:nth-child(3):hover {
+  background-color: #da190b;
+}
+
+  </style>
+  <script src="https://www.gstatic.com/firebasejs/11.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.7.1/firebase-database-compat.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <h2 class="logo"><a href="index.html">🎞 MoviePick</a></h2>
+        </div>
+        <div class="nav-right">
+            <a href="#">🎬 Movie Search&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a>
+            <a href="watchlist.html">⌚Watch List&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a>
+            <a href="likes.html">❤️ Likes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a>
+            <a href="profile.html" id="profile-link" style="display: none;">👤 Profile&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a>
+            <a href="about.html">ℹ About&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a>
+            <a href="login.html" id="login-link">Login</a>
+            <a href="#" id="logout-link" style="display: none;">Logout</a>
+        </div>
+
+    </nav>
+  <h1>Your Movie Preferences</h1>
+  <h2>👍 Liked Movies</h2>
+  <div id="liked-list"></div>
+
+  <h2>👎 Unliked Movies</h2>
+  <div id="unliked-list"></div>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCc5qSxrVoQ1uYml9tnn5vaaUQw2FGEAqI",
+      authDomain: "movie-ea329.firebaseapp.com",
+      projectId: "movie-ea329",
+      storageBucket: "movie-ea329.appspot.com",
+      messagingSenderId: "465701610247",
+      appId: "1:465701610247:web:b46faeedff34a1d4701ba2",
+      databaseURL: "https://movie-ea329-default-rtdb.asia-southeast1.firebasedatabase.app/"
+    };
+
+    const app = firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const database = firebase.database();
+
+    auth.onAuthStateChanged(async user => {
+      if (!user) {
+        alert("Please login to view liked/unliked movies.");
+        window.location.href = "login.html";
+        return;
+      }
+
+      const likesRef = database.ref(`likes/${user.uid}`);
+      const snapshot = await likesRef.once('value');
+      const data = snapshot.val();
+
+      const likedContainer = document.getElementById('liked-list');
+      const unlikedContainer = document.getElementById('unliked-list');
+
+      if (data) {
+        Object.values(data).forEach(movie => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <h4>${movie.title}</h4>
+            <img src="${movie.poster !== "N/A" ? movie.poster : 'https://via.placeholder.com/150'}" alt="${movie.title}">
+            <p>Year: ${movie.year}</p>
+          `;
+          if (movie.liked) {
+            likedContainer.appendChild(card);
+          } else {
+            unlikedContainer.appendChild(card);
+          }
+        });
+      } else {
+        likedContainer.innerHTML = "<p>No likes yet.</p>";
+        unlikedContainer.innerHTML = "<p>No unlikes yet.</p>";
+      }
+    });
+  </script>
+</body>
+</html>
