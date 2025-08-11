@@ -6,13 +6,13 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.7.1/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCc5qSxrVoQ1uYml9tnn5vaaUQw2FGEAqI",
-  authDomain: "movie-ea329.firebaseapp.com",
-  projectId: "movie-ea329",
-  storageBucket: "movie-ea329.appspot.com",
-  messagingSenderId: "465701610247",
-  appId: "1:465701610247:web:b46faeedff34a1d4701ba2",
-  measurementId: "G-4VXJ6L9J42",
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: "",
+  measurementId: "",
 };
 
 // Initialize Firebase

@@ -1,14 +1,14 @@
-const OMDB_API_KEY = 'fc6c7d4a';
+const OMDB_API_KEY = '';
 
 // Firebase config
 const firebaseConfig = {
-  apiKey: "AIzaSyCc5qSxrVoQ1uYml9tnn5vaaUQw2FGEAqI",
-  authDomain: "movie-ea329.firebaseapp.com",
-  projectId: "movie-ea329",
-  storageBucket: "movie-ea329.appspot.com",
-  messagingSenderId: "465701610247",
-  appId: "1:465701610247:web:b46faeedff34a1d4701ba2",
-  databaseURL: "https://movie-ea329-default-rtdb.asia-southeast1.firebasedatabase.app/"
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: "",
+  databaseURL: ""
 };
 
 // Init Firebase

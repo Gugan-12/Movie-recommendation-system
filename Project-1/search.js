@@ -1,4 +1,4 @@
-const OMDB_API_KEY = 'fc6c7d4a';
+const OMDB_API_KEY = '';
 let currentPage = 1;
 let totalResults = 0;
 let currentSearchTerm = '';
